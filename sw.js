@@ -1,4 +1,4 @@
-const CACHE_NAME = "folio-v3-clean";
+const CACHE_NAME = "folio-v4-curfew-fix";
 const CORE_ASSETS = [
   "./",
   "./index.html",
