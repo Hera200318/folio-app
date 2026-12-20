@@ -1,0 +1,36 @@
+{
+  "name": "Folio \u2014 Personal Photo-Book Library",
+  "short_name": "Folio",
+  "description": "A quiet, offline-first personal photo-book library with custom cloth covers, standing bookshelves, and page-turning reading.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#271910",
+  "theme_color": "#271910",
+  "categories": [
+    "photo",
+    "lifestyle",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
