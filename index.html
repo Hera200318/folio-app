@@ -4067,7 +4067,7 @@
       opacity: 0.82;
     }
     .fairy-actor.is-curfew .fairy-body-wrap {
-      animation: fairyCurfewBreathe 2.8s ease-in-out infinite !important;
+      animation: fairyCurfewBreathe 2.8s ease-in-out infinite;
     }
     @keyframes fairyCurfewBreathe {
       0%, 100% { transform: scale(0.95); }
@@ -8841,6 +8841,7 @@
             nextAt: performance.now() + 450 + idx * 700,
             socialCooldown: performance.now() + 4000
           };
+          el.style.transform = `translate3d(${a.x.toFixed(1)}px, ${a.y.toFixed(1)}px, 0)`;
           FAIRY_ACTORS.set(f.id, a);
         } else {
           if (!document.body.contains(a.el)) _fairyLayer.appendChild(a.el);
@@ -8856,12 +8857,24 @@
     }
 
     function tickFairies(now) {
-      const dt = Math.min(0.05, (now - _lastFairyTick) / 1000);
+      const dt = Math.min(0.05, Math.max(0.001, (now - _lastFairyTick) / 1000 || 0.016));
       _lastFairyTick = now;
+      try {
       if (_fairyLayer && _fairyLayer.style.display !== "none" && !document.hidden) {
+        const _lrSafe = _fairyLayer.getBoundingClientRect();
+        const _safeW = Math.max(120, (_lrSafe.width || 300) - 38);
+        const _safeH = Math.max(120, (_lrSafe.height || 240) - 46);
         for (const a of FAIRY_ACTORS.values()) {
           const f = state.fairies.find((x) => x.id === a.id);
           if (!f) continue;
+          if (!Number.isFinite(a.x) || !Number.isFinite(a.y)) {
+            a.x = 12 + Math.random() * _safeW;
+            a.y = 12 + Math.random() * _safeH;
+          }
+          if (!Number.isFinite(a.tx) || !Number.isFinite(a.ty)) {
+            a.tx = 12 + Math.random() * _safeW;
+            a.ty = 12 + Math.random() * _safeH;
+          }
           if (a.emo !== "normal" && now > a.emoUntil) {
             a.emo = "normal";
             refreshActorVisual(a);
@@ -8927,6 +8940,9 @@
           }
         }
         checkFairySocialInteractions(now);
+      }
+      } catch (_fairyErr) {
+        if (window.console && console.warn) console.warn("[Folio fairies]", _fairyErr);
       }
       _fairyRaf = requestAnimationFrame(tickFairies);
     }
